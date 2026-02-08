@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>💌 Para ti</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* ---------- PANTALLA REGALO ---------- */
+#intro {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  color: white;
+  cursor: pointer;
+}
+
+.gift {
+  font-size: 90px;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+#intro p {
+  margin-top: 15px;
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+/* Animación de apertura */
+.open {
+  animation: openGift 0.8s forwards;
+}
+
+@keyframes openGift {
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+/* ---------- CARTA ---------- */
+.card {
+  background: white;
+  width: 420px;          /* MÁS ANCHA */
+  padding: 40px;         /* MÁS ESPACIO */
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(54, 41, 41, 0.25);
+  display: none;
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-size: 20px;
+  color: #ff4d6d;
+}
+
+p {
+  font-size: 14px;
+  color: #555;
+}
+
+.buttons {
+  margin-top: 25px;
+  position: relative;
+  height: 120px;
+  justify-content: center;
+}
+
+
+
+button {
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  padding: 10px 20px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+#no {
+  background: #ddd;
+  position: absolute;
+}
+
+#message {
+  margin-top: 25px;
+  margin-bottom: 10px;
+  font-size: 17px;
+  color: #ff4d6d;
+  font-weight: 500;
+  text-align: center;     /* 🔥 CLAVE */
+}
+
+/* Corazones */
+.heart {
+  position: absolute;
+  animation: float 4s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes float {
+  from { transform: translateY(-10vh); opacity: 0; }
+  to { transform: translateY(100vh); opacity: 1; }
+}
+
+#yesImage {
+  width: 100%;
+  max-width: 220px;        /* 🔽 MÁS PEQUEÑA */
+  margin: 12px auto 0;    /* 🔥 CENTRADA */
+  border-radius: 18px;
+  display: none;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  animation: fadeIn 1s ease;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PANTALLA INICIAL -->
+<div id="intro">
+  <div class="gift">🎁</div>
+  <p>Toca para abrir</p>
+</div>
+
+<!-- CARTA -->
+<div class="card" id="card">
+  <h1>💖 ¿Quieres ser mi San Valentín? 💖</h1>
+  <p>PROMETO COMERTE A BEJITOS Y DARTRE<BR> MUCHOS ABAJITOS Y DARTE COMIDITA 💖 </p>
+
+  <div class="buttons">
+    <button id="yes">SHI>:) </button>
+    <button id="no">ÑO >:( </button>
+  </div>
+
+  <div id="message"></div>
+<img id="yesImage" src="img.jpg" alt="Imagen especial">
+
+
+</div>
+
+<!-- AUDIO -->
+<audio id="music" loop>
+  <source src="Catorce.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const intro = document.getElementById("intro");
+const card = document.getElementById("card");
+const music = document.getElementById("music");
+const noBtn = document.getElementById("no");
+const container = document.querySelector(".buttons");
+const msg = document.getElementById("message");
+
+// Abrir regalo
+intro.addEventListener("click", () => {
+  intro.classList.add("open");
+  music.volume = 0.5;
+  music.play();
+
+  setTimeout(() => {
+    intro.style.display = "none";
+    card.style.display = "block";
+  }, 800);
+});
+
+// Botón NO huye
+function moveNo() {
+  const maxX = container.clientWidth - noBtn.offsetWidth;
+  const maxY = container.clientHeight - noBtn.offsetHeight;
+  noBtn.style.left = Math.random() * maxX + "px";
+  noBtn.style.top = Math.random() * maxY + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+// Botón SÍ
+document.getElementById("yes").onclick = () => {
+  msg.innerHTML = "VERDAD QUE IBA A DECIR QUE ÑO >:( MENTIRA MI AMOR TE AMITODORO MUCHITO AJIQUE FELIIIIII ES MI SAN VALENTIN<33";
+  document.getElementById("yesImage").style.display = "block";
+  document.querySelector(".buttons").style.display = "none";
+  createHearts();
+};
+
+
+// Corazones flotando
+function createHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "🌷";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 40 + 60 + "px"; // grandes
+    heart.style.opacity = Math.random() * 0.5 + 0.5;
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 12000); // coincide con la animación
+  }, 700); // aparece uno nuevo cada 0.7s
+}
+</script>
+
+</body>
+</html>
